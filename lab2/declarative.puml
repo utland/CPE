@@ -1,0 +1,43 @@
+@startuml
+
+User as actor
+Admin as actor
+
+User --> (Register)
+
+User --> (Log In)
+(Log In) <-- (Log In via login/password) : extends
+(Log In) <-- (Log In via google account) : extends
+
+User --> (View a product)
+User --> (Leave a review)
+(Leave a review) ..> (View a product) : use
+
+User --> (Add to cart)
+(Add to cart) ..> (View a product) : use
+
+User --> (Place an order)
+(Place an order) ..> (Add to cart) : use
+
+User --> (View the order's history) : user
+(View the order's history) ..> (Place an order) : use
+
+User --> (Select payment method)
+(Select payment method) ..> (Place an order) : use
+(Select payment method) <-- (Pay upon receipt) : extends
+(Select payment method) <-- (Pay on the website) : extends
+
+User --> (Cancel an order)
+(Cancel an order) ..> (Place an order) : use
+
+Admin --> (Manage categories)
+Admin --> (Manage suppliers)
+Admin --> (Place products)
+(Place products) ..> (Manage categories) : use
+(Place products) ..> (Manage suppliers) : use
+(Place products) <.. (View a product) : use
+
+Admin --> (Modify an order status)
+(Modify an order status) ..> (Place an order) : use
+
+@enduml
