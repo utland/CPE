@@ -28,10 +28,10 @@ opt HasInvalidToken
         activate User
         activate API
         
-        API -> Server: Get a token
+        API -> Server: Get token
         activate Server
         
-        Server --> API: Return a token
+        Server --> API: Return token
         deactivate Server
         
         API --> User: Response
@@ -40,14 +40,14 @@ opt HasInvalidToken
     end
 end
 
-User -> API: Get an user by token
+User -> API: Get user by token
 activate User
 activate API
 
-API -> Server: Get an user
+API -> Server: Validate token
 activate Server
 
-Server --> API: Return an user
+Server --> API: Return user
 deactivate Server
 
 API --> User: Response
@@ -56,7 +56,7 @@ deactivate API
 
 opt HasNotNeededProducts
     loop HasNotEnoughProducts
-        User -> API: Add product to a cart
+        User -> API: Add product to cart
         activate User
         activate API
         
@@ -77,10 +77,10 @@ User -> API: Order products
 activate User
 activate API
 
-API -> Server: Create an order
+API -> Server: Create order
 activate Server
 
-Server --> API: Return an order
+Server --> API: Return order
 deactivate Server
 
 API --> User: Response
@@ -89,11 +89,11 @@ deactivate API
 User -> Admin: Get a new order
 deactivate User
 
-Admin -> API: Complete an order
+Admin -> API: Complete order
 activate Admin
 activate API
 
-API -> Server: Change a status
+API -> Server: Change status
 activate Server
 
 Server --> API: Response
