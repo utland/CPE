@@ -1,0 +1,109 @@
+@startuml
+autonumber
+
+actor Admin
+actor User
+participant API
+participant Server
+
+opt HasInvalidToken
+    opt HasNotAccount
+        User -> API: Register
+        activate User
+        activate API
+        
+        API -> Server: Create a user
+        activate Server
+        
+        Server --> API: Response
+        deactivate Server
+        
+        API --> User: Response
+        deactivate User
+        deactivate API
+    end
+    
+    loop HasIncorrectInput
+        User -> API: Login
+        activate User
+        activate API
+        
+        API -> Server: Get a token
+        activate Server
+        
+        Server --> API: Return a token
+        deactivate Server
+        
+        API --> User: Response
+        deactivate User
+        deactivate API
+    end
+end
+
+User -> API: Get an user by token
+activate User
+activate API
+
+API -> Server: Get an user
+activate Server
+
+Server --> API: Return an user
+deactivate Server
+
+API --> User: Response
+deactivate User
+deactivate API
+
+opt HasNotNeededProducts
+    loop HasNotEnoughProducts
+        User -> API: Add product to a cart
+        activate User
+        activate API
+        
+        API -> Server: Create cartProduct
+        activate Server
+        
+        Server --> API: Response
+        deactivate Server
+        
+        API --> User: Response
+        deactivate User
+        deactivate API
+
+    end
+end
+
+User -> API: Order products
+activate User
+activate API
+
+API -> Server: Create an order
+activate Server
+
+Server --> API: Return an order
+deactivate Server
+
+API --> User: Response
+deactivate API
+
+User -> Admin: Get a new order
+deactivate User
+
+Admin -> API: Complete an order
+activate Admin
+activate API
+
+API -> Server: Change a status
+activate Server
+
+Server --> API: Response
+deactivate Server
+
+API --> Admin: Response
+deactivate Admin
+deactivate API
+
+destroy API
+destroy Server
+
+@enduml
