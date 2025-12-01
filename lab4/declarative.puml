@@ -1,0 +1,60 @@
+@startuml
+
+|User|
+start
+:Form Order;
+
+|Server|
+:Create Order;
+:Notify about a new order;>
+:Notification>
+
+|Admin|
+:Notification>
+:Read Order;
+fork
+  :Change Status;
+  |Server|
+  :Change Order;
+fork again
+  |Admin|
+  :contact with suppliers;
+end fork
+:Take to the post office;
+
+|Post service|
+:Delivering process;
+:Parcel is delivered;
+:Notification>
+
+|Admin|
+:Notification>
+:Change Status;
+
+|Server|
+:Change Order;
+:Notify about Delivery;
+:Notification>
+
+|User|
+:Notification>
+:Come to the post office;
+if () is (Parcel is fine) then
+   :Get Products;
+else
+   :Cancel;
+endif
+
+|Post service|
+:Change parcel status;
+:Notification>
+
+|Admin|
+:Notification>
+:Change status;
+
+|Server|
+:Change Order;
+stop
+
+@enduml
