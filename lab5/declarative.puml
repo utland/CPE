@@ -1,0 +1,82 @@
+@startuml
+package Server {
+  component HttpRouter
+  
+  API - HttpRouter
+  HttpRouter -( EntryPoints
+  
+  package Modules {
+    port p1
+    EntryPoints - p1
+    
+    component AuthModule {
+      port ap1
+      port ap2
+      port ap3
+      port ap4
+      [AuthController] - ap1
+      [AuthController] - [AuthService]
+      [AuthService] - [AuthRepo]
+    }
+    ap1 - AuthEntryPoints
+    p1 -( AuthEntryPoints
+    ap2 -( PasswordServiceApi1
+    ap3 -( UserServiceApi1
+    
+    
+    component UserModule {
+      port up1
+      port up2
+      port up3
+      port up4
+      [UserController] - up1
+      [UserController] - [UserService]
+      [UserService] - [UserRepo]
+    }
+    up1 - UserEntryPoints
+    p1 -( UserEntryPoints
+    up2 - PasswordServiceApi2
+    up3 - UserServiceApi0
+    UserServiceApi0 - UserServiceApi1
+    
+    component ProductModule {
+      port pp1
+      port pp2
+      [ProductController] - pp1
+      [ProductController] - [ProductService]
+      [ProductService] - [ProductRepo]
+    }
+    pp1 - ProductEntryPoints
+    
+    component OrderModule {
+      port op1
+      port op2
+      [OrderController] - op1
+      [OrderController] - [OrderService]
+      [OrderService] - [OrderRepo]
+    }
+    op1 - OrderEntryPoints
+    
+    component PasswordModule {
+      port passp
+      passp - [PasswordService]
+    }
+    passp - PasswordServiceApi0
+    PasswordServiceApi0 - PasswordServiceApi1
+    PasswordServiceApi0 - PasswordServiceApi2
+  }
+  port p2
+  op2 - p2
+  ap4 - p2
+  up4 - p2
+  pp2 - p2
+}
+
+p2 -( Connection
+database postgres
+Connection - postgres
+
+
+
+
+@enduml
